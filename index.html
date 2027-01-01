@@ -4,31 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Imposter</title>
-  <meta name="description" content="Tap your number to see the secret word — or find out if you are the Imposter." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&family=Fraunces:opsz,wght@9..144,800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #F6F1E7;
       --surface: #FFFDF8;
-      --surface-muted: #EFE8DC;
+      --muted: #EFE8DC;
       --ink: #1D1A16;
-      --ink-soft: #5C554B;
-      --ink-faint: #8C8275;
       --border: #DDD3C3;
-      --border-strong: #C9BBA5;
-      --imposter: #C44530;
-      --imposter-dark: #9B3120;
-      --imposter-soft: #FCECE9;
       --word: #25645A;
-      --word-dark: #194A42;
       --word-soft: #E6F2F0;
-      --radius: 18px;
-      --radius-lg: 24px;
-      --shadow: 0 10px 28px rgba(29, 26, 22, 0.08), 0 2px 6px rgba(29, 26, 22, 0.04);
-      --font-display: 'Fraunces', Georgia, serif;
-      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --imposter: #C44530;
+      --imposter-soft: #FCECE9;
     }
 
     * {
@@ -38,97 +27,35 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
-      min-height: 100%;
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
       background: var(--bg);
       color: var(--ink);
-      font-family: var(--font-body);
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .page {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 24px 16px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    header {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 0 2px;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
     }
 
     h1 {
-      font-family: var(--font-display);
-      font-size: 2.1rem;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 2.3rem;
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1;
     }
 
-    .round-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 6px;
-      box-shadow: 0 2px 6px rgba(29, 26, 22, 0.05);
-    }
-
-    .round-pill button {
-      appearance: none;
-      border: none;
-      background: var(--surface-muted);
-      color: var(--ink);
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-
-    .round-pill button:active {
-      transform: scale(0.92);
-    }
-
-    .round-pill span {
-      padding: 0 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      white-space: nowrap;
-    }
-
-    .subtitle {
-      font-size: 0.95rem;
-      color: var(--ink-soft);
-      font-weight: 500;
-      padding: 0 2px;
-    }
-
-    /* Big Number Grid */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .number-grid {
+    .grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 10px;
@@ -136,471 +63,93 @@
 
     .num-btn {
       appearance: none;
-      border: 1.5px solid var(--border);
-      background: var(--surface-muted);
+      border: 2px solid var(--border);
+      background: var(--surface);
       color: var(--ink);
       border-radius: 16px;
-      height: 64px;
-      font-family: var(--font-display);
-      font-size: 1.6rem;
+      height: 68px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.65rem;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .num-btn:hover {
-      border-color: var(--ink);
-      background: var(--surface);
-      transform: translateY(-2px);
+      transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .num-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.93);
     }
 
-    .num-btn.selected {
+    .num-btn.active {
       background: var(--ink);
       color: var(--surface);
       border-color: var(--ink);
     }
 
-    /* Secret Card */
-    .secret-card {
-      border-radius: var(--radius);
-      padding: 32px 20px;
-      min-height: 220px;
+    .display {
+      min-height: 170px;
+      border-radius: 22px;
+      border: 2px dashed var(--border);
+      background: var(--surface);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      gap: 10px;
-      cursor: pointer;
-      user-select: none;
-      border: 2px dashed var(--border-strong);
-      background: repeating-linear-gradient(
-        -45deg,
-        var(--surface-muted),
-        var(--surface-muted) 12px,
-        #E7DFD1 12px,
-        #E7DFD1 24px
-      );
-      transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .secret-card:active {
-      transform: scale(0.985);
-    }
-
-    .secret-card.state-word {
-      background: var(--word-soft);
-      border: 2px solid var(--word);
-    }
-
-    .secret-card.state-imposter {
-      background: var(--imposter-soft);
-      border: 2px solid var(--imposter);
-    }
-
-    .kicker {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--ink-soft);
-    }
-
-    .state-word .kicker { color: var(--word-dark); }
-    .state-imposter .kicker { color: var(--imposter-dark); }
-
-    .big-word {
-      font-family: var(--font-display);
-      font-size: clamp(2.1rem, 9vw, 3rem);
+      padding: 24px 16px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2rem, 10vw, 3rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.05;
-      color: var(--ink);
+      color: #8C8275;
     }
 
-    .state-word .big-word { color: var(--word-dark); }
-    .state-imposter .big-word { color: var(--imposter); }
-
-    .sub {
-      font-size: 0.92rem;
-      color: var(--ink-soft);
-      max-width: 28ch;
+    .display.word {
+      background: var(--word-soft);
+      border: 2px solid var(--word);
+      color: var(--word);
     }
 
-    .pill {
-      margin-top: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    /* Result Box */
-    .result-box {
+    .display.imposter {
       background: var(--imposter-soft);
-      border: 1.5px solid #E5B2A8;
-      border-radius: var(--radius);
-      padding: 16px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .result-box .who {
-      font-family: var(--font-display);
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--imposter-dark);
-    }
-
-    .result-box .word-line {
-      font-size: 0.95rem;
-      color: var(--ink);
-    }
-
-    /* Buttons */
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid transparent;
-      border-radius: 14px;
-      padding: 13px 14px;
-      font-family: var(--font-body);
-      font-size: 0.94rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .btn:active { transform: scale(0.97); }
-    .btn-primary { background: var(--ink); color: var(--surface); }
-    .btn-accent { background: var(--imposter); color: #fff; }
-
-    .hidden { display: none !important; }
-
-    .tiny-footer {
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--ink-faint);
-    }
-
-    .mini-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
-      color: var(--ink-soft);
-      font-weight: 600;
-    }
-
-    .mini-controls select {
-      appearance: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-family: var(--font-body);
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .mini-stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px 6px;
-    }
-
-    .mini-stepper button {
-      appearance: none;
-      border: none;
-      background: var(--surface-muted);
-      color: var(--ink);
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      font-weight: 700;
-      cursor: pointer;
+      border: 2px solid var(--imposter);
+      color: var(--imposter);
     }
   </style>
 </head>
 <body>
-  <main class="page">
-    <header>
-      <h1>Imposter</h1>
-      <div class="round-pill" aria-label="Round selector">
-        <button type="button" id="decRound" aria-label="Previous round">−</button>
-        <span id="roundLabel">Round 1</span>
-        <button type="button" id="incRound" aria-label="Next round">+</button>
-      </div>
-    </header>
-
-    <p class="subtitle">Tap your number. 9 people get the word. <strong>1 is the Imposter.</strong></p>
-
-    <section class="card">
-      <div class="number-grid" id="numberGrid" role="group" aria-label="Player numbers"></div>
-
-      <div class="secret-card" id="secretCard" role="button" tabindex="0" aria-label="Tap to reveal or hide your role">
-        <div class="kicker" id="cardKicker">Waiting</div>
-        <div class="big-word" id="cardMain">Pick your #</div>
-        <div class="sub" id="cardSub">Only tap your own number!</div>
-        <span class="pill hidden" id="cardPill">Tap to reveal</span>
-      </div>
-
-      <button type="button" class="btn btn-primary" id="nextRoundBtn" style="width:100%;">Next Round →</button>
-    </section>
-
-    <div class="mini-controls">
-      <select id="categorySelect" aria-label="Category">
-        <option value="all">All Words</option>
-        <option value="food">Food &amp; Drink</option>
-        <option value="places">Places</option>
-        <option value="objects">Objects</option>
-        <option value="animals">Animals</option>
-        <option value="entertainment">Movies &amp; Games</option>
-        <option value="sports">Sports</option>
-        <option value="jobs">Jobs</option>
-      </select>
-    </div>
-
-    <div class="tiny-footer">
-      Talk about the word without saying it. Everyone switch to the same Round # for the next game.
-    </div>
+  <main>
+    <h1>Imposter</h1>
+    <div class="grid" id="grid"></div>
+    <div class="display" id="display">Pick a number</div>
   </main>
 
   <script>
-    const WORD_BANK = {
-      food: {
-        label: 'Food & Drink',
-        words: [
-          'Pizza', 'Sushi', 'Tacos', 'Pancakes', 'Ice Cream', 'Popcorn', 'Burger', 'Ramen',
-          'Croissant', 'Avocado', 'Chocolate', 'Lemonade', 'Espresso', 'Waffles', 'Nachos',
-          'Steak', 'Donut', 'Smoothie', 'Lasagna', 'Watermelon', 'Bagel', 'Cheesecake',
-          'French Fries', 'Mango', 'Spaghetti', 'Bubble Tea', 'Hot Dog', 'Guacamole'
-        ]
-      },
-      places: {
-        label: 'Places',
-        words: [
-          'Airport', 'Beach', 'Library', 'Hospital', 'Movie Theater', 'Supermarket', 'Gym',
-          'Zoo', 'Subway', 'Museum', 'Camping Ground', 'Bowling Alley', 'Hotel', 'Bakery',
-          'Amusement Park', 'Aquarium', 'Submarine', 'Space Station', 'Concert Hall', 'Casino',
-          'Ski Resort', 'Desert', 'Treehouse', 'University', 'Waterpark', 'Coffee Shop'
-        ]
-      },
-      objects: {
-        label: 'Objects',
-        words: [
-          'Umbrella', 'Sunglasses', 'Toothbrush', 'Headphones', 'Backpack', 'Microwave',
-          'Candle', 'Passport', 'Bicycle', 'Camera', 'Pillow', 'Flashlight', 'Mirror',
-          'Suitcase', 'Wallet', 'Clock', 'Guitar', 'Telescope', 'Hammock', 'Blender',
-          'Scissors', 'Keychain', 'Blanket', 'Compass', 'Stapler', 'Skateboard'
-        ]
-      },
-      animals: {
-        label: 'Animals',
-        words: [
-          'Penguin', 'Giraffe', 'Dolphin', 'Kangaroo', 'Flamingo', 'Octopus', 'Panda',
-          'Chameleon', 'Hedgehog', 'Koala', 'Eagle', 'Cheetah', 'Sloth', 'Peacock',
-          'Polar Bear', 'Crocodile', 'Jellyfish', 'Raccoon', 'Owl', 'Shark',
-          'Elephant', 'Butterfly', 'Gorilla', 'Lobster', 'Capybara', 'Wolf'
-        ]
-      },
-      entertainment: {
-        label: 'Movies & Games',
-        words: [
-          'Harry Potter', 'Star Wars', 'Batman', 'SpongeBob', 'Jurassic Park', 'Toy Story',
-          'Spider-Man', 'The Matrix', 'Mario', 'Minecraft', 'Titanic', 'Pokemon',
-          'Sherlock Holmes', 'Avatar', 'Disney', 'Netflix', 'Karaoke', 'Podcast',
-          'Video Game', 'Comic Book', 'Roller Coaster', 'Magic Trick', 'Fireworks', 'Festival'
-        ]
-      },
-      sports: {
-        label: 'Sports',
-        words: [
-          'Basketball', 'Soccer', 'Tennis', 'Chess', 'Bowling', 'Surfing', 'Golf',
-          'Baseball', 'Swimming', 'Volleyball', 'Boxing', 'Skiing', 'Archery',
-          'Monopoly', 'Uno', 'Badminton', 'Ping Pong', 'Fencing', 'Climbing', 'Hockey',
-          'Poker', 'Dodgeball', 'Skateboarding', 'Marathon', 'Scrabble', 'Frisbee'
-        ]
-      },
-      jobs: {
-        label: 'Jobs',
-        words: [
-          'Astronaut', 'Chef', 'Firefighter', 'Pilot', 'Detective', 'Doctor',
-          'Lifeguard', 'Magician', 'Photographer', 'DJ', 'Architect', 'Veterinarian',
-          'Teacher', 'Mechanic', 'Journalist', 'Dentist', 'Barista', 'Judge',
-          'Plumber', 'Pirate', 'Ninja', 'Coach', 'Baker', 'Scientist'
-        ]
-      }
-    };
+    const WORDS = ['Airport','Penguin','Sushi','Umbrella','Guitar','Hospital','Tacos','Astronaut','Beach','Camera','Volcano','Submarine','Popcorn','Giraffe','Castle','Headphones','Bowling','Pirate','Pancakes','Telescope'];
+    let h = 2166136261;
+    const seed = 'IMPOSTER-DEC31-2026';
+    for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 16777619) >>> 0; }
+    const SECRET_WORD = WORDS[h % WORDS.length];
+    const IMPOSTER_NUMBER = ((h >>> 8) % 10) + 1;
 
-    // Deterministic seed so every player opening the bare link gets the exact same word & imposter
-    const FIXED_GAME_KEY = 'PARTY-2026-12-31';
+    const grid = document.getElementById('grid');
+    const display = document.getElementById('display');
 
-    function hashString(str) {
-      let h = 2166136261 >>> 0;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return h >>> 0;
-    }
-
-    function mulberry32(seed) {
-      return function () {
-        let t = (seed += 0x6D2B79F5);
-        t = Math.imul(t ^ (t >>> 15), t | 1);
-        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
-
-    function getAllWords() {
-      const all = [];
-      for (const cat of Object.values(WORD_BANK)) {
-        for (const word of cat.words) {
-          all.push({ word, label: cat.label });
+    for (let i = 1; i <= 10; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'num-btn';
+      btn.textContent = String(i);
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (i === IMPOSTER_NUMBER) {
+          display.className = 'display imposter';
+          display.textContent = 'IMPOSTER';
+        } else {
+          display.className = 'display word';
+          display.textContent = SECRET_WORD;
         }
-      }
-      return all;
+      });
+      grid.appendChild(btn);
     }
-
-    function getRoundData(players, round, cat) {
-      const pool = cat === 'all' || !WORD_BANK[cat]
-        ? getAllWords()
-        : WORD_BANK[cat].words.map((word) => ({ word, label: WORD_BANK[cat].label }));
-
-      const seed = hashString(`${FIXED_GAME_KEY}|${players}|${round}|${cat}`);
-      const rng = mulberry32(seed);
-      const wordObj = pool[Math.floor(rng() * pool.length)];
-      const imposter = Math.floor(rng() * players) + 1;
-      return { word: wordObj.word, label: wordObj.label, imposter };
-    }
-
-    const state = {
-      players: 10,
-      round: 1,
-      cat: 'all',
-      selected: null,
-      revealed: false,
-      showResult: false
-    };
-
-    function render() {
-      const data = getRoundData(state.players, state.round, state.cat);
-
-      document.getElementById('roundLabel').textContent = `Round ${state.round}`;
-      document.getElementById('categorySelect').value = state.cat;
-
-      // Grid of numbers 1..N
-      const grid = document.getElementById('numberGrid');
-      grid.innerHTML = '';
-      for (let i = 1; i <= state.players; i++) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'num-btn' + (state.selected === i ? ' selected' : '');
-        btn.textContent = String(i);
-        btn.setAttribute('aria-label', `Number ${i}`);
-        btn.addEventListener('click', () => {
-          state.selected = i;
-          state.revealed = false;
-          render();
-        });
-        grid.appendChild(btn);
-      }
-
-      // Secret card
-      const card = document.getElementById('secretCard');
-      const kicker = document.getElementById('cardKicker');
-      const main = document.getElementById('cardMain');
-      const sub = document.getElementById('cardSub');
-      const pill = document.getElementById('cardPill');
-
-      if (!state.selected) {
-        card.className = 'secret-card';
-        kicker.textContent = 'Ready';
-        main.textContent = 'Pick your #';
-        sub.textContent = 'Only tap your own number!';
-        pill.classList.add('hidden');
-      } else if (!state.revealed) {
-        card.className = 'secret-card';
-        kicker.textContent = `Number ${state.selected}`;
-        main.textContent = 'Tap to Reveal';
-        sub.textContent = 'Hide your screen from everyone else.';
-        pill.textContent = 'Show my role';
-        pill.classList.remove('hidden');
-      } else if (state.selected === data.imposter) {
-        card.className = 'secret-card state-imposter';
-        kicker.textContent = `Number ${state.selected}`;
-        main.textContent = 'IMPOSTER';
-        sub.textContent = `No word for you. Category: ${data.label}. Blend in!`;
-        pill.textContent = 'Tap to hide';
-        pill.classList.remove('hidden');
-      } else {
-        card.className = 'secret-card state-word';
-        kicker.textContent = `Number ${state.selected} · Secret Word`;
-        main.textContent = data.word;
-        sub.textContent = `Category: ${data.label}. Don't say it!`;
-        pill.textContent = 'Tap to hide';
-        pill.classList.remove('hidden');
-      }
-
-    }
-
-    function resetRound() {
-      state.selected = null;
-      state.revealed = false;
-      render();
-    }
-
-    const toggleCard = () => {
-      if (!state.selected) return;
-      state.revealed = !state.revealed;
-      render();
-    };
-    document.getElementById('secretCard').addEventListener('click', toggleCard);
-    document.getElementById('secretCard').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleCard();
-      }
-    });
-
-    document.getElementById('decRound').addEventListener('click', () => {
-      if (state.round > 1) { state.round -= 1; resetRound(); }
-    });
-    document.getElementById('incRound').addEventListener('click', () => {
-      state.round += 1; resetRound();
-    });
-    document.getElementById('nextRoundBtn').addEventListener('click', () => {
-      state.round += 1; resetRound();
-    });
-    document.getElementById('categorySelect').addEventListener('change', (e) => {
-      state.cat = e.target.value; resetRound();
-    });
-
-    render();
   </script>
 </body>
 </html>
