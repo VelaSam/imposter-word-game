@@ -371,11 +371,6 @@
     </section>
 
     <div class="mini-controls">
-      <div class="mini-stepper">
-        <button type="button" id="decPlayers" aria-label="Decrease players">−</button>
-        <span id="playersLabel">10 players</span>
-        <button type="button" id="incPlayers" aria-label="Increase players">+</button>
-      </div>
       <select id="categorySelect" aria-label="Category">
         <option value="all">All Words</option>
         <option value="food">Food &amp; Drink</option>
@@ -516,7 +511,6 @@
       const data = getRoundData(state.players, state.round, state.cat);
 
       document.getElementById('roundLabel').textContent = `Round ${state.round}`;
-      document.getElementById('playersLabel').textContent = `${state.players} players`;
       document.getElementById('categorySelect').value = state.cat;
 
       // Grid of numbers 1..N
@@ -601,12 +595,6 @@
     });
     document.getElementById('nextRoundBtn').addEventListener('click', () => {
       state.round += 1; resetRound();
-    });
-    document.getElementById('decPlayers').addEventListener('click', () => {
-      if (state.players > 3) { state.players -= 1; resetRound(); }
-    });
-    document.getElementById('incPlayers').addEventListener('click', () => {
-      if (state.players < 20) { state.players += 1; resetRound(); }
     });
     document.getElementById('categorySelect').addEventListener('change', (e) => {
       state.cat = e.target.value; resetRound();
