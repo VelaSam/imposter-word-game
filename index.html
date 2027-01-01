@@ -124,15 +124,15 @@
   <script>
     const WORDS = ['Aéroport','Pingouin','Sushi','Parapluie','Guitare','Hôpital','Tacos','Astronaute','Plage','Caméra','Volcan','Sous-marin','Pop-corn','Girafe','Château','Écouteurs','Bowling','Pirate','Crêpes','Télescope'];
     let h = 2166136261;
-    const seed = 'MANCHE3-2027-1';
+    const seed = 'MANCHE4-2027-1';
     for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 16777619) >>> 0; }
     const SECRET_WORD = WORDS[h % WORDS.length];
-    const IMPOSTER_NUMBER = ((h >>> 8) % 10) + 1;
+    const IMPOSTER_NUMBER = ((h >>> 8) % 11) + 1;
 
     const grid = document.getElementById('grid');
     const display = document.getElementById('display');
 
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 1; i <= 11; i++) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'num-btn';
