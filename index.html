@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Imposter — Party Word Game</title>
-  <meta name="description" content="Play Imposter with up to 10+ friends using one shared link. Everyone gets the secret word except one imposter." />
+  <title>Imposter</title>
+  <meta name="description" content="Tap your number to see the secret word — or find out if you are the Imposter." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #F6F1E7;
-      --bg-deep: #EDE5D6;
       --surface: #FFFDF8;
-      --surface-muted: #F0EAE0;
+      --surface-muted: #EFE8DC;
       --ink: #1D1A16;
       --ink-soft: #5C554B;
       --ink-faint: #8C8275;
@@ -25,14 +24,9 @@
       --word: #25645A;
       --word-dark: #194A42;
       --word-soft: #E6F2F0;
-      --accent: #D68A27;
-      --accent-soft: #FBF1E1;
-      --radius-sm: 12px;
       --radius: 18px;
       --radius-lg: 24px;
-      --shadow-sm: 0 2px 6px rgba(29, 26, 22, 0.06);
-      --shadow: 0 12px 32px rgba(29, 26, 22, 0.09), 0 2px 6px rgba(29, 26, 22, 0.04);
-      --shadow-lg: 0 20px 50px rgba(29, 26, 22, 0.14), 0 4px 12px rgba(29, 26, 22, 0.06);
+      --shadow: 0 10px 28px rgba(29, 26, 22, 0.08), 0 2px 6px rgba(29, 26, 22, 0.04);
       --font-display: 'Fraunces', Georgia, serif;
       --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -46,962 +40,368 @@
 
     html, body {
       min-height: 100%;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse at 12% 0%, rgba(214, 138, 39, 0.09), transparent 46%),
-        radial-gradient(ellipse at 92% 100%, rgba(37, 100, 90, 0.09), transparent 46%);
+      background: var(--bg);
       color: var(--ink);
       font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.5;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
 
     .page {
-      max-width: 560px;
+      max-width: 480px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 24px 16px 40px;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
-    /* Header */
-    .header {
+    header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 4px 2px;
+      padding: 0 2px;
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .brand h1 {
+    h1 {
       font-family: var(--font-display);
-      font-size: 2rem;
+      font-size: 2.1rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1;
-      color: var(--ink);
     }
 
-    .brand .subtitle {
-      font-size: 0.85rem;
-      color: var(--ink-soft);
-      font-weight: 500;
-    }
-
-    .room-chip {
+    .round-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 999px;
+      gap: 4px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--ink);
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 6px;
+      box-shadow: 0 2px 6px rgba(29, 26, 22, 0.05);
     }
 
-    .room-chip:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-
-    .room-chip .code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.08em;
-      color: var(--imposter);
-      font-weight: 700;
-    }
-
-    /* Mode Switcher */
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      padding: 5px;
-      background: var(--bg-deep);
-      border-radius: 14px;
-      border: 1px solid rgba(29, 26, 22, 0.05);
-    }
-
-    .tab {
+    .round-pill button {
       appearance: none;
       border: none;
-      background: transparent;
-      color: var(--ink-soft);
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 10px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab.active {
-      background: var(--surface);
+      background: var(--surface-muted);
       color: var(--ink);
-      box-shadow: var(--shadow-sm);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
     }
 
-    /* Cards */
+    .round-pill button:active {
+      transform: scale(0.92);
+    }
+
+    .round-pill span {
+      padding: 0 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+      padding: 0 2px;
+    }
+
+    /* Big Number Grid */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    .section-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--ink-faint);
-    }
-
-    .card-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card-head h2 {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .muted {
-      color: var(--ink-soft);
-      font-size: 0.92rem;
-    }
-
-    /* Controls */
-    .controls-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field.full {
-      grid-column: 1 / -1;
-    }
-
-    .field label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--ink-soft);
-      letter-spacing: 0.02em;
-    }
-
-    select, input[type="text"] {
-      width: 100%;
-      appearance: none;
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 11px 13px;
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--ink);
-      outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    select:focus, input[type="text"]:focus {
-      border-color: var(--ink);
-      background: var(--surface);
-    }
-
-    .stepper {
-      display: grid;
-      grid-template-columns: 42px 1fr 42px;
-      align-items: center;
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-    }
-
-    .stepper button {
-      appearance: none;
-      border: none;
-      background: transparent;
-      height: 44px;
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--ink);
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .stepper button:hover {
-      background: rgba(29, 26, 22, 0.06);
-    }
-
-    .stepper button:active {
-      background: rgba(29, 26, 22, 0.12);
-    }
-
-    .stepper .val {
-      text-align: center;
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    /* Buttons */
-    .btn {
-      appearance: none;
-      border: 1px solid transparent;
-      border-radius: var(--radius-sm);
-      padding: 13px 16px;
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--ink);
-      color: var(--surface);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-primary:hover {
-      background: #302B25;
-    }
-
-    .btn-accent {
-      background: var(--imposter);
-      color: #fff;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-accent:hover {
-      background: var(--imposter-dark);
-    }
-
-    .btn-word {
-      background: var(--word);
-      color: #fff;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-word:hover {
-      background: var(--word-dark);
-    }
-
-    .btn-secondary {
-      background: var(--surface-muted);
-      color: var(--ink);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-deep);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--ink-soft);
-      padding: 8px 10px;
-      font-size: 0.85rem;
-    }
-
-    .btn-ghost:hover {
-      color: var(--ink);
-      background: rgba(29, 26, 22, 0.05);
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .btn-sm {
-      padding: 9px 12px;
-      font-size: 0.84rem;
-    }
-
-    /* Share Box */
-    .share-box {
-      background: var(--accent-soft);
-      border: 1px solid #EBD4AE;
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .share-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .share-url {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid #E4CEA9;
-      border-radius: 10px;
-      padding: 9px 11px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      user-select: all;
-    }
-
-    /* Seat Grid */
-    .seat-grid {
+    .number-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
+      gap: 10px;
     }
 
-    @media (max-width: 420px) {
-      .seat-grid {
-        grid-template-columns: repeat(5, 1fr);
-        gap: 6px;
-      }
-    }
-
-    .seat-btn {
+    .num-btn {
       appearance: none;
       border: 1.5px solid var(--border);
       background: var(--surface-muted);
       color: var(--ink);
-      border-radius: 14px;
-      padding: 12px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
-    }
-
-    .seat-btn:hover {
-      border-color: var(--ink);
-      transform: translateY(-2px);
-      background: var(--surface);
-    }
-
-    .seat-btn.selected {
-      background: var(--ink);
-      color: var(--surface);
-      border-color: var(--ink);
-    }
-
-    .seat-btn.viewed {
-      background: var(--word-soft);
-      border-color: #B4D5CF;
-      color: var(--word-dark);
-    }
-
-    .seat-btn.selected.viewed {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--surface);
-    }
-
-    .seat-num {
+      border-radius: 16px;
+      height: 64px;
       font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-      line-height: 1.1;
+      font-size: 1.6rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .seat-lbl {
-      font-size: 0.68rem;
-      font-weight: 600;
-      opacity: 0.78;
+    .num-btn:hover {
+      border-color: var(--ink);
+      background: var(--surface);
+      transform: translateY(-2px);
     }
 
-    /* Secret Reveal Card */
-    .reveal-stage {
-      perspective: 1000px;
+    .num-btn:active {
+      transform: scale(0.94);
     }
 
+    .num-btn.selected {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    /* Secret Card */
     .secret-card {
       border-radius: var(--radius);
-      padding: 28px 20px;
-      text-align: center;
+      padding: 32px 20px;
+      min-height: 220px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      text-align: center;
       gap: 10px;
-      min-height: 210px;
       cursor: pointer;
       user-select: none;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.18s ease, background 0.25s ease, border-color 0.25s ease;
       border: 2px dashed var(--border-strong);
-      background: var(--surface-muted);
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--surface-muted),
+        var(--surface-muted) 12px,
+        #E7DFD1 12px,
+        #E7DFD1 24px
+      );
+      transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     .secret-card:active {
       transform: scale(0.985);
     }
 
-    .secret-card.state-hidden {
-      background: repeating-linear-gradient(
-        -45deg,
-        var(--surface-muted),
-        var(--surface-muted) 12px,
-        #EAE2D5 12px,
-        #EAE2D5 24px
-      );
-      border: 2px dashed var(--border-strong);
-    }
-
     .secret-card.state-word {
       background: var(--word-soft);
       border: 2px solid var(--word);
-      box-shadow: 0 12px 28px rgba(37, 100, 90, 0.15);
     }
 
     .secret-card.state-imposter {
       background: var(--imposter-soft);
       border: 2px solid var(--imposter);
-      box-shadow: 0 12px 28px rgba(196, 69, 48, 0.18);
     }
 
-    .secret-kicker {
-      font-size: 0.76rem;
+    .kicker {
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
       text-transform: uppercase;
+      letter-spacing: 0.12em;
       color: var(--ink-soft);
     }
 
-    .state-word .secret-kicker {
-      color: var(--word-dark);
-    }
+    .state-word .kicker { color: var(--word-dark); }
+    .state-imposter .kicker { color: var(--imposter-dark); }
 
-    .state-imposter .secret-kicker {
-      color: var(--imposter-dark);
-    }
-
-    .secret-main {
+    .big-word {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 8vw, 2.9rem);
+      font-size: clamp(2.1rem, 9vw, 3rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.05;
       color: var(--ink);
     }
 
-    .state-word .secret-main {
-      color: var(--word-dark);
-    }
+    .state-word .big-word { color: var(--word-dark); }
+    .state-imposter .big-word { color: var(--imposter); }
 
-    .state-imposter .secret-main {
-      color: var(--imposter);
-    }
-
-    .secret-sub {
-      font-size: 0.9rem;
+    .sub {
+      font-size: 0.92rem;
       color: var(--ink-soft);
-      max-width: 30ch;
+      max-width: 28ch;
     }
 
-    .tap-pill {
-      margin-top: 4px;
-      padding: 6px 12px;
+    .pill {
+      margin-top: 6px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--ink);
     }
 
-    /* Locked Seat Mode Banner */
-    .locked-banner {
-      background: var(--ink);
-      color: var(--surface);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.88rem;
-    }
-
-    /* Timer & Round Tools */
-    .timer-display {
-      font-family: var(--font-display);
-      font-size: 2.6rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      text-align: center;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .timer-display.urgent {
-      color: var(--imposter);
-    }
-
-    .starter-banner {
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.9rem;
-    }
-
-    /* Reveal Result */
+    /* Result Box */
     .result-box {
-      border-radius: var(--radius);
-      padding: 18px;
       background: var(--imposter-soft);
       border: 1.5px solid #E5B2A8;
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      text-align: center;
-      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      gap: 4px;
     }
 
-    .result-box .big {
+    .result-box .who {
       font-family: var(--font-display);
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: var(--imposter-dark);
-      letter-spacing: -0.02em;
     }
 
-    .result-box .word-reveal {
+    .result-box .word-line {
       font-size: 0.95rem;
       color: var(--ink);
     }
 
-    /* Accordion / Private links */
-    details {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
+    /* Buttons */
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
-    summary {
-      cursor: pointer;
-      font-size: 0.88rem;
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
       font-weight: 700;
-      color: var(--ink-soft);
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
-    summary::-webkit-details-marker {
-      display: none;
-    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--ink); color: var(--surface); }
+    .btn-accent { background: var(--imposter); color: #fff; }
 
-    summary::after {
-      content: '+';
-      font-size: 1.1rem;
-      font-weight: 600;
-    }
+    .hidden { display: none !important; }
 
-    details[open] summary::after {
-      content: '–';
-    }
-
-    .seat-links-list {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .seat-link-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--ink);
-      color: var(--surface);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-lg);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 100;
-      white-space: nowrap;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .helper-note {
+    .tiny-footer {
+      text-align: center;
       font-size: 0.8rem;
       color: var(--ink-faint);
-      text-align: center;
-      line-height: 1.4;
     }
 
-    .toggle-row {
+    .mini-controls {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
       color: var(--ink-soft);
-      padding-top: 2px;
+      font-weight: 600;
     }
 
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 44px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      inset: 0;
-      background: var(--border-strong);
-      border-radius: 999px;
-      transition: background 0.2s ease;
-    }
-
-    .slider::before {
-      content: '';
-      position: absolute;
-      height: 18px;
-      width: 18px;
-      left: 3px;
-      top: 3px;
+    .mini-controls select {
+      appearance: none;
       background: var(--surface);
-      border-radius: 50%;
-      transition: transform 0.2s ease;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
     }
 
-    .switch input:checked + .slider {
-      background: var(--word);
+    .mini-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px 6px;
     }
 
-    .switch input:checked + .slider::before {
-      transform: translateX(20px);
-    }
-
-    @keyframes popIn {
-      from {
-        opacity: 0;
-        transform: scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    .fade-in {
-      animation: popIn 0.22s ease;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--ink-faint);
-      padding-top: 6px;
+    .mini-stepper button {
+      appearance: none;
+      border: none;
+      background: var(--surface-muted);
+      color: var(--ink);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
   <main class="page">
-    <header class="header">
-      <div class="brand">
-        <h1>Imposter</h1>
-        <div class="subtitle">One word for everyone. One bluff.</div>
+    <header>
+      <h1>Imposter</h1>
+      <div class="round-pill" aria-label="Round selector">
+        <button type="button" id="decRound" aria-label="Previous round">−</button>
+        <span id="roundLabel">Round 1</span>
+        <button type="button" id="incRound" aria-label="Next round">+</button>
       </div>
-      <button type="button" class="room-chip" id="roomChip" title="Copy room code">
-        <span>ROOM</span>
-        <span class="code" id="headerRoomCode">----</span>
-        <span id="headerRound">R1</span>
-      </button>
     </header>
 
-    <!-- Mode Switcher (hidden in locked single-seat mode) -->
-    <nav class="tabs" id="modeTabs" aria-label="Game Mode">
-      <button type="button" class="tab active" id="tabGroup">Shared Link</button>
-      <button type="button" class="tab" id="tabPass">Pass &amp; Play</button>
-    </nav>
+    <p class="subtitle">Tap your number. 9 people get the word. <strong>1 is the Imposter.</strong></p>
 
-    <!-- Locked Single-Seat View -->
-    <section class="card hidden" id="lockedView">
-      <div class="locked-banner">
-        <div>
-          <strong id="lockedSeatTitle">Player 1</strong> · Private Seat Link
-        </div>
-        <button type="button" class="btn btn-secondary btn-sm" id="exitLockedBtn">Full Game</button>
-      </div>
-      <p class="muted" style="text-align:center;">
-        This link is just for you. Keep your screen hidden while checking your role!
-      </p>
-      <div class="reveal-stage">
-        <div class="secret-card state-hidden" id="lockedSecretCard" role="button" tabindex="0" aria-label="Tap to reveal or hide your role">
-          <div class="secret-kicker" id="lockedKicker">Seat #1</div>
-          <div class="secret-main" id="lockedMain">Tap to Reveal</div>
-          <div class="secret-sub" id="lockedSub">Make sure nobody else can see your screen.</div>
-          <span class="tap-pill" id="lockedPill">Show my role</span>
-        </div>
-      </div>
-      <p class="helper-note">
-        After everyone sees their word, talk about it without saying it. Vote on who the Imposter is!
-      </p>
-    </section>
+    <section class="card">
+      <div class="number-grid" id="numberGrid" role="group" aria-label="Player numbers"></div>
 
-    <!-- GROUP / SHARED LINK VIEW -->
-    <div id="groupView" style="display:flex; flex-direction:column; gap:18px;">
-      <!-- Room Setup Card -->
-      <section class="card" id="setupCard">
-        <div class="card-head">
-          <h2>1. Set up the room</h2>
-          <button type="button" class="btn btn-ghost btn-sm" id="newRoomBtn">New Room</button>
-        </div>
-
-        <div class="controls-grid">
-          <div class="field">
-            <label for="playerCountVal">Players</label>
-            <div class="stepper">
-              <button type="button" id="decPlayers" aria-label="Decrease players">−</button>
-              <div class="val" id="playerCountVal">10</div>
-              <button type="button" id="incPlayers" aria-label="Increase players">+</button>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="roundVal">Round</label>
-            <div class="stepper">
-              <button type="button" id="decRound" aria-label="Previous round">−</button>
-              <div class="val" id="roundVal">1</div>
-              <button type="button" id="incRound" aria-label="Next round">+</button>
-            </div>
-          </div>
-
-          <div class="field full">
-            <label for="categorySelect">Category</label>
-            <select id="categorySelect">
-              <option value="all">All Categories (Mixed)</option>
-              <option value="food">Food &amp; Drink</option>
-              <option value="places">Places</option>
-              <option value="objects">Everyday Objects</option>
-              <option value="animals">Animals</option>
-              <option value="entertainment">Movies, Shows &amp; Pop Culture</option>
-              <option value="sports">Sports &amp; Games</option>
-              <option value="jobs">Jobs &amp; Roles</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="toggle-row">
-          <span>Show category hint to the Imposter</span>
-          <label class="switch">
-            <input type="checkbox" id="hintToggle" checked />
-            <span class="slider"></span>
-          </label>
-        </div>
-
-        <div class="share-box">
-          <div class="share-top">
-            <span class="section-label" style="color:#8A5A17;">Share this exact link with everyone</span>
-          </div>
-          <div class="share-url" id="shareUrlText">loading...</div>
-          <div class="btn-row">
-            <button type="button" class="btn btn-primary btn-sm" id="copyLinkBtn">Copy Group Link</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="shareLinkBtn">Send Link</button>
-          </div>
-        </div>
-
-        <details id="privateLinksDetails">
-          <summary>Need anti-peek private links for each player?</summary>
-          <p class="muted" style="margin-top:8px; font-size:0.84rem;">
-            Send each friend only their own link below—they'll only see their own word or Imposter card and can't check anyone else's seat.
-          </p>
-          <div class="seat-links-list" id="seatLinksList"></div>
-        </details>
-      </section>
-
-      <!-- Pick Seat & Reveal Card -->
-      <section class="card" id="seatCard">
-        <div class="card-head">
-          <h2>2. Pick your seat #</h2>
-          <span class="section-label" id="seatRatioLabel">1 imposter / 10</span>
-        </div>
-        <p class="muted">
-          Everyone agrees on their number (1–<span id="maxSeatNum">10</span>). Tap yours, then reveal your card privately.
-        </p>
-
-        <div class="seat-grid" id="seatGrid" role="group" aria-label="Player seats"></div>
-
-        <div class="reveal-stage" id="groupRevealStage">
-          <div class="secret-card state-hidden" id="groupSecretCard" role="button" tabindex="0" aria-label="Tap to reveal your role">
-            <div class="secret-kicker" id="groupKicker">Select a seat above</div>
-            <div class="secret-main" id="groupMain">Pick #1–10</div>
-            <div class="secret-sub" id="groupSub">Only tap your own number so you don't spoil the game!</div>
-            <span class="tap-pill hidden" id="groupPill">Tap to reveal</span>
-          </div>
-        </div>
-
-        <p class="helper-note">
-          Exactly <strong>1</strong> of the <strong id="helperPlayerCount">10</strong> seats is the Imposter. Everyone else gets the exact same word.
-        </p>
-      </section>
-    </div>
-
-    <!-- PASS & PLAY VIEW -->
-    <section class="card hidden" id="passView">
-      <div class="card-head">
-        <h2>Pass &amp; Play</h2>
-        <span class="section-label" id="passProgress">Player 1 of 10</span>
-      </div>
-      <p class="muted" id="passDesc">
-        Pass this phone around the group. Each player taps to peek at their role, then hides it and hands it over.
-      </p>
-
-      <div class="reveal-stage">
-        <div class="secret-card state-hidden" id="passSecretCard" role="button" tabindex="0">
-          <div class="secret-kicker" id="passKicker">Player 1</div>
-          <div class="secret-main" id="passMain">Tap to Reveal</div>
-          <div class="secret-sub" id="passSub">Keep the screen away from everyone else.</div>
-          <span class="tap-pill" id="passPill">Show my role</span>
-        </div>
-      </div>
-
-      <div class="btn-row" id="passActions">
-        <button type="button" class="btn btn-secondary" id="passRestartBtn">Restart</button>
-        <button type="button" class="btn btn-primary" id="passNextBtn">Hide &amp; Next →</button>
-      </div>
-    </section>
-
-    <!-- DISCUSSION & REVEAL CARD -->
-    <section class="card" id="tableCard">
-      <div class="card-head">
-        <h2>3. Talk, vote &amp; reveal</h2>
-        <button type="button" class="btn btn-ghost btn-sm" id="rerollStarterBtn">Pick Starter</button>
-      </div>
-
-      <div class="starter-banner">
-        <span>First clue goes to</span>
-        <strong id="starterPlayer" style="font-family:var(--font-display); font-size:1.1rem;">Player 1</strong>
-      </div>
-
-      <div class="timer-display" id="timerDisplay">03:00</div>
-
-      <div class="btn-row">
-        <button type="button" class="btn btn-word btn-sm" id="timerStartBtn">Start Timer</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="timerResetBtn">Reset 3:00</button>
+      <div class="secret-card" id="secretCard" role="button" tabindex="0" aria-label="Tap to reveal or hide your role">
+        <div class="kicker" id="cardKicker">Waiting</div>
+        <div class="big-word" id="cardMain">Pick your #</div>
+        <div class="sub" id="cardSub">Only tap your own number!</div>
+        <span class="pill hidden" id="cardPill">Tap to reveal</span>
       </div>
 
       <div class="result-box hidden" id="resultBox">
-        <span class="section-label" style="color:var(--imposter-dark);">Round Over</span>
-        <div class="big" id="resultImposter">Player 4 was the Imposter!</div>
-        <div class="word-reveal">
-          The secret word was <strong id="resultWord">Pizza</strong>
-          <span class="muted" id="resultCategory">(Food &amp; Drink)</span>
-        </div>
+        <div class="who" id="resultWho">#4 was the Imposter!</div>
+        <div class="word-line">The word was <strong id="resultWord">Pizza</strong></div>
       </div>
 
       <div class="btn-row">
-        <button type="button" class="btn btn-accent" id="revealImposterBtn">Reveal Imposter</button>
+        <button type="button" class="btn btn-accent" id="revealBtn">Reveal Imposter</button>
         <button type="button" class="btn btn-primary" id="nextRoundBtn">Next Round →</button>
       </div>
     </section>
 
-    <footer>
-      Tip: Say one word or a short clue about the secret word. Don't make it too obvious—or the Imposter will guess it!
-    </footer>
+    <div class="mini-controls">
+      <div class="mini-stepper">
+        <button type="button" id="decPlayers" aria-label="Decrease players">−</button>
+        <span id="playersLabel">10 players</span>
+        <button type="button" id="incPlayers" aria-label="Increase players">+</button>
+      </div>
+      <select id="categorySelect" aria-label="Category">
+        <option value="all">All Words</option>
+        <option value="food">Food &amp; Drink</option>
+        <option value="places">Places</option>
+        <option value="objects">Objects</option>
+        <option value="animals">Animals</option>
+        <option value="entertainment">Movies &amp; Games</option>
+        <option value="sports">Sports</option>
+        <option value="jobs">Jobs</option>
+      </select>
+    </div>
+
+    <div class="tiny-footer">
+      Talk about the word without saying it. Everyone switch to the same Round # for the next game.
+    </div>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
-
   <script>
-    // =========================================================================
-    // WORD BANK (160+ clue-friendly party words across 7 categories)
-    // =========================================================================
     const WORD_BANK = {
       food: {
         label: 'Food & Drink',
@@ -1022,7 +422,7 @@
         ]
       },
       objects: {
-        label: 'Everyday Objects',
+        label: 'Objects',
         words: [
           'Umbrella', 'Sunglasses', 'Toothbrush', 'Headphones', 'Backpack', 'Microwave',
           'Candle', 'Passport', 'Bicycle', 'Camera', 'Pillow', 'Flashlight', 'Mirror',
@@ -1040,7 +440,7 @@
         ]
       },
       entertainment: {
-        label: 'Movies, Shows & Pop Culture',
+        label: 'Movies & Games',
         words: [
           'Harry Potter', 'Star Wars', 'Batman', 'SpongeBob', 'Jurassic Park', 'Toy Story',
           'Spider-Man', 'The Matrix', 'Mario', 'Minecraft', 'Titanic', 'Pokemon',
@@ -1049,7 +449,7 @@
         ]
       },
       sports: {
-        label: 'Sports & Games',
+        label: 'Sports',
         words: [
           'Basketball', 'Soccer', 'Tennis', 'Chess', 'Bowling', 'Surfing', 'Golf',
           'Baseball', 'Swimming', 'Volleyball', 'Boxing', 'Skiing', 'Archery',
@@ -1058,7 +458,7 @@
         ]
       },
       jobs: {
-        label: 'Jobs & Roles',
+        label: 'Jobs',
         words: [
           'Astronaut', 'Chef', 'Firefighter', 'Pilot', 'Detective', 'Doctor',
           'Lifeguard', 'Magician', 'Photographer', 'DJ', 'Architect', 'Veterinarian',
@@ -1068,9 +468,9 @@
       }
     };
 
-    // =========================================================================
-    // DETERMINISTIC HASH & SEEDED PRNG (Same link = same word & 1 imposter)
-    // =========================================================================
+    // Deterministic seed so every player opening the bare link gets the exact same word & imposter
+    const FIXED_GAME_KEY = 'PARTY-2026-12-31';
+
     function hashString(str) {
       let h = 2166136261 >>> 0;
       for (let i = 0; i < str.length; i++) {
@@ -1089,665 +489,154 @@
       };
     }
 
-    function randomRoomCode() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let out = '';
-      for (let i = 0; i < 4; i++) {
-        out += chars[Math.floor(Math.random() * chars.length)];
-      }
-      return out;
-    }
-
-    function getAllWordEntries() {
+    function getAllWords() {
       const all = [];
-      for (const [catKey, cat] of Object.entries(WORD_BANK)) {
+      for (const cat of Object.values(WORD_BANK)) {
         for (const word of cat.words) {
-          all.push({ word, catKey, catLabel: cat.label });
+          all.push({ word, label: cat.label });
         }
       }
       return all;
     }
 
-    function getRoundData(room, n, r, cat, hint) {
+    function getRoundData(players, round, cat) {
       const pool = cat === 'all' || !WORD_BANK[cat]
-        ? getAllWordEntries()
-        : WORD_BANK[cat].words.map((word) => ({
-            word,
-            catKey: cat,
-            catLabel: WORD_BANK[cat].label
-          }));
+        ? getAllWords()
+        : WORD_BANK[cat].words.map((word) => ({ word, label: WORD_BANK[cat].label }));
 
-      const seed = hashString(`IMPOSTER-V1|${room}|${n}|${r}|${cat}`);
+      const seed = hashString(`${FIXED_GAME_KEY}|${players}|${round}|${cat}`);
       const rng = mulberry32(seed);
-      const wordIdx = Math.floor(rng() * pool.length);
-      const imposterSeat = Math.floor(rng() * n) + 1; // 1..n
-      const starterSeat = Math.floor(rng() * n) + 1;  // 1..n
-
-      return {
-        word: pool[wordIdx].word,
-        catLabel: pool[wordIdx].catLabel,
-        imposterSeat,
-        starterSeat,
-        showHint: Boolean(hint)
-      };
+      const wordObj = pool[Math.floor(rng() * pool.length)];
+      const imposter = Math.floor(rng() * players) + 1;
+      return { word: wordObj.word, label: wordObj.label, imposter };
     }
 
-    // Encode/decode private anti-peek seat link payload (obfuscated so friends can't read URL)
-    function encodeSeatToken(seat, isImposter, word, catLabel, showHint) {
-      const payload = JSON.stringify({ s: seat, i: isImposter ? 1 : 0, w: isImposter ? '' : word, c: showHint || !isImposter ? catLabel : '' });
-      return btoa(unescape(encodeURIComponent(payload))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    }
-
-    function decodeSeatToken(token) {
-      try {
-        let b64 = token.replace(/-/g, '+').replace(/_/g, '/');
-        while (b64.length % 4) b64 += '=';
-        const json = decodeURIComponent(escape(atob(b64)));
-        const data = JSON.parse(json);
-        if (typeof data.s !== 'number') return null;
-        return {
-          seat: data.s,
-          isImposter: data.i === 1,
-          word: data.w || '',
-          catLabel: data.c || ''
-        };
-      } catch (e) {
-        return null;
-      }
-    }
-
-    // =========================================================================
-    // STATE & URL SYNC
-    // =========================================================================
     const state = {
-      room: randomRoomCode(),
       players: 10,
       round: 1,
       cat: 'all',
-      hint: true,
-      mode: 'group', // 'group' | 'pass'
-      selectedSeat: null,
-      groupRevealed: false,
-      viewedSeats: new Set(),
-      passIndex: 1,
-      passRevealed: false,
-      imposterShown: false,
-      starterOverride: null,
-      timerSeconds: 180,
-      timerInterval: null,
-      lockedSeat: null
+      selected: null,
+      revealed: false,
+      showResult: false
     };
 
-    function parseHash() {
-      const hash = window.location.hash.replace(/^#/, '');
-      if (!hash) {
-        syncHash();
-        return;
-      }
-      const params = new URLSearchParams(hash);
-      const seatToken = params.get('seat');
-      if (seatToken) {
-        const decoded = decodeSeatToken(seatToken);
-        if (decoded) {
-          state.lockedSeat = decoded;
-          return;
-        }
-      }
-      state.lockedSeat = null;
-      const room = (params.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
-      if (room) state.room = room;
-      const n = parseInt(params.get('n'), 10);
-      if (!isNaN(n) && n >= 3 && n <= 20) state.players = n;
-      const r = parseInt(params.get('r'), 10);
-      if (!isNaN(r) && r >= 1 && r <= 999) state.round = r;
-      const c = params.get('c');
-      if (c && (c === 'all' || WORD_BANK[c])) state.cat = c;
-      const h = params.get('h');
-      if (h === '0') state.hint = false;
-      if (h === '1') state.hint = true;
-    }
-
-    function buildShareUrl() {
-      const base = window.location.href.split('#')[0];
-      const params = new URLSearchParams({
-        room: state.room,
-        n: String(state.players),
-        r: String(state.round),
-        c: state.cat,
-        h: state.hint ? '1' : '0'
-      });
-      return `${base}#${params.toString()}`;
-    }
-
-    function syncHash() {
-      if (state.lockedSeat) return;
-      const url = buildShareUrl();
-      window.history.replaceState(null, '', url);
-    }
-
-    // =========================================================================
-    // AUDIO CHIME (when timer ends)
-    // =========================================================================
-    function playChime() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const now = ctx.currentTime;
-        [523.25, 659.25, 783.99].forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.45);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.14);
-          osc.stop(now + idx * 0.14 + 0.48);
-        });
-      } catch (e) {
-        // Audio optional
-      }
-    }
-
-    // =========================================================================
-    // UI HELPERS
-    // =========================================================================
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
-    }
-
-    async function copyText(text, label = 'Copied to clipboard!') {
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-        } else {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-        }
-        showToast(label);
-      } catch (e) {
-        showToast('Long-press the link to copy');
-      }
-    }
-
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    function resetRoundUI() {
-      state.selectedSeat = null;
-      state.groupRevealed = false;
-      state.viewedSeats = new Set();
-      state.passIndex = 1;
-      state.passRevealed = false;
-      state.imposterShown = false;
-      state.starterOverride = null;
-      resetTimer();
-    }
-
-    // =========================================================================
-    // RENDER
-    // =========================================================================
     function render() {
-      const lockedView = document.getElementById('lockedView');
-      const modeTabs = document.getElementById('modeTabs');
-      const groupView = document.getElementById('groupView');
-      const passView = document.getElementById('passView');
-      const tableCard = document.getElementById('tableCard');
-      const roomChip = document.getElementById('roomChip');
+      const data = getRoundData(state.players, state.round, state.cat);
 
-      if (state.lockedSeat) {
-        lockedView.classList.remove('hidden');
-        modeTabs.classList.add('hidden');
-        groupView.classList.add('hidden');
-        passView.classList.add('hidden');
-        tableCard.classList.add('hidden');
-        roomChip.classList.add('hidden');
-
-        document.getElementById('lockedSeatTitle').textContent = `Player ${state.lockedSeat.seat}`;
-        renderSecretCard(
-          document.getElementById('lockedSecretCard'),
-          document.getElementById('lockedKicker'),
-          document.getElementById('lockedMain'),
-          document.getElementById('lockedSub'),
-          document.getElementById('lockedPill'),
-          state.groupRevealed,
-          state.lockedSeat.seat,
-          state.lockedSeat.isImposter,
-          state.lockedSeat.word,
-          state.lockedSeat.catLabel,
-          Boolean(state.lockedSeat.catLabel)
-        );
-        return;
-      }
-
-      lockedView.classList.add('hidden');
-      modeTabs.classList.remove('hidden');
-      tableCard.classList.remove('hidden');
-      roomChip.classList.remove('hidden');
-
-      const data = getRoundData(state.room, state.players, state.round, state.cat, state.hint);
-
-      // Header
-      document.getElementById('headerRoomCode').textContent = state.room;
-      document.getElementById('headerRound').textContent = `R${state.round}`;
-
-      // Tabs
-      document.getElementById('tabGroup').classList.toggle('active', state.mode === 'group');
-      document.getElementById('tabPass').classList.toggle('active', state.mode === 'pass');
-      groupView.classList.toggle('hidden', state.mode !== 'group');
-      passView.classList.toggle('hidden', state.mode !== 'pass');
-
-      // Setup controls
-      document.getElementById('playerCountVal').textContent = String(state.players);
-      document.getElementById('roundVal').textContent = String(state.round);
+      document.getElementById('roundLabel').textContent = `Round ${state.round}`;
+      document.getElementById('playersLabel').textContent = `${state.players} players`;
       document.getElementById('categorySelect').value = state.cat;
-      document.getElementById('hintToggle').checked = state.hint;
-      document.getElementById('seatRatioLabel').textContent = `1 imposter / ${state.players}`;
-      document.getElementById('maxSeatNum').textContent = String(state.players);
-      document.getElementById('helperPlayerCount').textContent = String(state.players);
 
-      const url = buildShareUrl();
-      document.getElementById('shareUrlText').textContent = url;
-
-      // Seat Grid
-      const seatGrid = document.getElementById('seatGrid');
-      seatGrid.innerHTML = '';
+      // Grid of numbers 1..N
+      const grid = document.getElementById('numberGrid');
+      grid.innerHTML = '';
       for (let i = 1; i <= state.players; i++) {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'seat-btn';
-        if (state.selectedSeat === i) btn.classList.add('selected');
-        if (state.viewedSeats.has(i)) btn.classList.add('viewed');
-        btn.innerHTML = `<span class="seat-num">${i}</span><span class="seat-lbl">${state.viewedSeats.has(i) ? 'Seen' : 'Seat'}</span>`;
-        btn.setAttribute('aria-label', `Player seat ${i}`);
+        btn.className = 'num-btn' + (state.selected === i ? ' selected' : '');
+        btn.textContent = String(i);
+        btn.setAttribute('aria-label', `Number ${i}`);
         btn.addEventListener('click', () => {
-          state.selectedSeat = i;
-          state.groupRevealed = false;
+          state.selected = i;
+          state.revealed = false;
           render();
         });
-        seatGrid.appendChild(btn);
+        grid.appendChild(btn);
       }
 
-      // Group Secret Card
-      const gCard = document.getElementById('groupSecretCard');
-      const gKicker = document.getElementById('groupKicker');
-      const gMain = document.getElementById('groupMain');
-      const gSub = document.getElementById('groupSub');
-      const gPill = document.getElementById('groupPill');
+      // Secret card
+      const card = document.getElementById('secretCard');
+      const kicker = document.getElementById('cardKicker');
+      const main = document.getElementById('cardMain');
+      const sub = document.getElementById('cardSub');
+      const pill = document.getElementById('cardPill');
 
-      if (!state.selectedSeat) {
-        gCard.className = 'secret-card state-hidden';
-        gKicker.textContent = 'Select a seat above';
-        gMain.textContent = `Pick #1–${state.players}`;
-        gSub.textContent = "Only tap your own number so you don't spoil the game!";
-        gPill.classList.add('hidden');
+      if (!state.selected) {
+        card.className = 'secret-card';
+        kicker.textContent = 'Ready';
+        main.textContent = 'Pick your #';
+        sub.textContent = 'Only tap your own number!';
+        pill.classList.add('hidden');
+      } else if (!state.revealed) {
+        card.className = 'secret-card';
+        kicker.textContent = `Number ${state.selected}`;
+        main.textContent = 'Tap to Reveal';
+        sub.textContent = 'Hide your screen from everyone else.';
+        pill.textContent = 'Show my role';
+        pill.classList.remove('hidden');
+      } else if (state.selected === data.imposter) {
+        card.className = 'secret-card state-imposter';
+        kicker.textContent = `Number ${state.selected}`;
+        main.textContent = 'IMPOSTER';
+        sub.textContent = `No word for you. Category: ${data.label}. Blend in!`;
+        pill.textContent = 'Tap to hide';
+        pill.classList.remove('hidden');
       } else {
-        gPill.classList.remove('hidden');
-        renderSecretCard(
-          gCard, gKicker, gMain, gSub, gPill,
-          state.groupRevealed,
-          state.selectedSeat,
-          state.selectedSeat === data.imposterSeat,
-          data.word,
-          data.catLabel,
-          data.showHint
-        );
+        card.className = 'secret-card state-word';
+        kicker.textContent = `Number ${state.selected} · Secret Word`;
+        main.textContent = data.word;
+        sub.textContent = `Category: ${data.label}. Don't say it!`;
+        pill.textContent = 'Tap to hide';
+        pill.classList.remove('hidden');
       }
 
-      // Private Anti-Peek Links List
-      renderPrivateLinks(data);
-
-      // Pass & Play View
-      const passCard = document.getElementById('passSecretCard');
-      const pKicker = document.getElementById('passKicker');
-      const pMain = document.getElementById('passMain');
-      const pSub = document.getElementById('passSub');
-      const pPill = document.getElementById('passPill');
-      const pNext = document.getElementById('passNextBtn');
-      const pProgress = document.getElementById('passProgress');
-
-      if (state.passIndex > state.players) {
-        pProgress.textContent = 'All ready!';
-        passCard.className = 'secret-card state-word';
-        pKicker.textContent = 'Everyone has their role';
-        pMain.textContent = 'Start Talking!';
-        pSub.textContent = `1 Imposter is hiding among the ${state.players} players. Use the timer below.`;
-        pPill.classList.add('hidden');
-        pNext.disabled = true;
-        pNext.textContent = 'Done';
-      } else {
-        pProgress.textContent = `Player ${state.passIndex} of ${state.players}`;
-        pPill.classList.remove('hidden');
-        pNext.disabled = false;
-        pNext.textContent = state.passIndex === state.players ? 'Hide & Finish ✓' : 'Hide & Next →';
-        renderSecretCard(
-          passCard, pKicker, pMain, pSub, pPill,
-          state.passRevealed,
-          state.passIndex,
-          state.passIndex === data.imposterSeat,
-          data.word,
-          data.catLabel,
-          data.showHint
-        );
-      }
-
-      // Starter & Result
-      const starter = state.starterOverride || data.starterSeat;
-      document.getElementById('starterPlayer').textContent = `Player ${starter}`;
-
+      // Result
       const resultBox = document.getElementById('resultBox');
-      const revealBtn = document.getElementById('revealImposterBtn');
-      if (state.imposterShown) {
+      const revealBtn = document.getElementById('revealBtn');
+      if (state.showResult) {
         resultBox.classList.remove('hidden');
-        document.getElementById('resultImposter').textContent = `Player ${data.imposterSeat} was the Imposter!`;
-        document.getElementById('resultWord').textContent = data.word;
-        document.getElementById('resultCategory').textContent = `(${data.catLabel})`;
+        document.getElementById('resultWho').textContent = `#${data.imposter} was the Imposter!`;
+        document.getElementById('resultWord').textContent = `${data.word} (${data.label})`;
         revealBtn.textContent = 'Hide Result';
       } else {
         resultBox.classList.add('hidden');
         revealBtn.textContent = 'Reveal Imposter';
       }
-
-      // Timer
-      const td = document.getElementById('timerDisplay');
-      td.textContent = formatTime(state.timerSeconds);
-      td.classList.toggle('urgent', state.timerSeconds <= 30 && state.timerSeconds > 0);
-      document.getElementById('timerStartBtn').textContent = state.timerInterval ? 'Pause Timer' : (state.timerSeconds === 0 ? 'Time Up!' : 'Start Timer');
     }
 
-    function renderSecretCard(cardEl, kickerEl, mainEl, subEl, pillEl, isRevealed, seatNum, isImposter, word, catLabel, showHint) {
-      if (!isRevealed) {
-        cardEl.className = 'secret-card state-hidden';
-        kickerEl.textContent = `Player ${seatNum}`;
-        mainEl.textContent = 'Tap to Reveal';
-        subEl.textContent = 'Make sure nobody else is looking at your screen.';
-        pillEl.textContent = 'Show my role';
-        return;
-      }
-
-      if (isImposter) {
-        cardEl.className = 'secret-card state-imposter fade-in';
-        kickerEl.textContent = `Player ${seatNum} · Your Role`;
-        mainEl.textContent = 'IMPOSTER';
-        subEl.textContent = showHint && catLabel
-          ? `You don't know the word. Hint: ${catLabel}. Blend in!`
-          : "You don't know the word. Listen carefully and blend in!";
-        pillEl.textContent = 'Tap to hide';
-      } else {
-        cardEl.className = 'secret-card state-word fade-in';
-        kickerEl.textContent = `Player ${seatNum} · Secret Word`;
-        mainEl.textContent = word;
-        subEl.textContent = catLabel ? `Category: ${catLabel}. Describe it without saying it!` : 'Describe it without saying it!';
-        pillEl.textContent = 'Tap to hide';
-      }
-    }
-
-    function renderPrivateLinks(data) {
-      const list = document.getElementById('seatLinksList');
-      list.innerHTML = '';
-      const base = window.location.href.split('#')[0];
-      for (let i = 1; i <= state.players; i++) {
-        const isImp = i === data.imposterSeat;
-        const token = encodeSeatToken(i, isImp, data.word, data.catLabel, data.showHint);
-        const link = `${base}#seat=${token}`;
-
-        const row = document.createElement('div');
-        row.className = 'seat-link-row';
-        row.innerHTML = `<span>Player ${i}</span>`;
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn btn-secondary btn-sm';
-        btn.textContent = 'Copy Link';
-        btn.addEventListener('click', () => copyText(link, `Copied Player ${i}'s private link!`));
-
-        row.appendChild(btn);
-        list.appendChild(row);
-      }
-    }
-
-    // =========================================================================
-    // TIMER
-    // =========================================================================
-    function toggleTimer() {
-      if (state.timerInterval) {
-        clearInterval(state.timerInterval);
-        state.timerInterval = null;
-        render();
-        return;
-      }
-      if (state.timerSeconds <= 0) state.timerSeconds = 180;
-      state.timerInterval = setInterval(() => {
-        if (state.timerSeconds > 0) {
-          state.timerSeconds -= 1;
-          if (state.timerSeconds === 0) {
-            clearInterval(state.timerInterval);
-            state.timerInterval = null;
-            playChime();
-            showToast('Time is up! Vote for the Imposter.');
-          }
-          render();
-        }
-      }, 1000);
+    function resetRound() {
+      state.selected = null;
+      state.revealed = false;
+      state.showResult = false;
       render();
     }
 
-    function resetTimer() {
-      if (state.timerInterval) {
-        clearInterval(state.timerInterval);
-        state.timerInterval = null;
-      }
-      state.timerSeconds = 180;
-    }
-
-    // =========================================================================
-    // EVENT LISTENERS
-    // =========================================================================
-    document.getElementById('tabGroup').addEventListener('click', () => {
-      state.mode = 'group';
+    const toggleCard = () => {
+      if (!state.selected) return;
+      state.revealed = !state.revealed;
       render();
-    });
-
-    document.getElementById('tabPass').addEventListener('click', () => {
-      state.mode = 'pass';
-      render();
-    });
-
-    document.getElementById('roomChip').addEventListener('click', () => {
-      copyText(buildShareUrl(), `Copied Room ${state.room} link!`);
-    });
-
-    document.getElementById('newRoomBtn').addEventListener('click', () => {
-      state.room = randomRoomCode();
-      state.round = 1;
-      resetRoundUI();
-      syncHash();
-      render();
-      showToast(`Created Room ${state.room}`);
-    });
-
-    document.getElementById('decPlayers').addEventListener('click', () => {
-      if (state.players > 3) {
-        state.players -= 1;
-        resetRoundUI();
-        syncHash();
-        render();
-      }
-    });
-
-    document.getElementById('incPlayers').addEventListener('click', () => {
-      if (state.players < 20) {
-        state.players += 1;
-        resetRoundUI();
-        syncHash();
-        render();
+    };
+    document.getElementById('secretCard').addEventListener('click', toggleCard);
+    document.getElementById('secretCard').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCard();
       }
     });
 
     document.getElementById('decRound').addEventListener('click', () => {
-      if (state.round > 1) {
-        state.round -= 1;
-        resetRoundUI();
-        syncHash();
-        render();
-      }
+      if (state.round > 1) { state.round -= 1; resetRound(); }
     });
-
     document.getElementById('incRound').addEventListener('click', () => {
-      state.round += 1;
-      resetRoundUI();
-      syncHash();
-      render();
+      state.round += 1; resetRound();
     });
-
-    document.getElementById('categorySelect').addEventListener('change', (e) => {
-      state.cat = e.target.value;
-      resetRoundUI();
-      syncHash();
-      render();
-    });
-
-    document.getElementById('hintToggle').addEventListener('change', (e) => {
-      state.hint = e.target.checked;
-      syncHash();
-      render();
-    });
-
-    document.getElementById('copyLinkBtn').addEventListener('click', () => {
-      copyText(buildShareUrl(), 'Group link copied!');
-    });
-
-    document.getElementById('shareLinkBtn').addEventListener('click', async () => {
-      const url = buildShareUrl();
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: `Imposter Game — Room ${state.room}`,
-            text: `Join our Imposter word game (Room ${state.room}, Round ${state.round}, ${state.players} players)! Pick your seat # and tap to reveal.`,
-            url
-          });
-          return;
-        } catch (e) {
-          if (e.name === 'AbortError') return;
-        }
-      }
-      copyText(url, 'Group link copied!');
-    });
-
-    // Group Secret Card toggle
-    const toggleGroupReveal = () => {
-      if (!state.selectedSeat) return;
-      state.groupRevealed = !state.groupRevealed;
-      if (state.groupRevealed) {
-        state.viewedSeats.add(state.selectedSeat);
-      }
-      render();
-    };
-    document.getElementById('groupSecretCard').addEventListener('click', toggleGroupReveal);
-    document.getElementById('groupSecretCard').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleGroupReveal();
-      }
-    });
-
-    // Locked Seat Card toggle
-    const toggleLockedReveal = () => {
-      state.groupRevealed = !state.groupRevealed;
-      render();
-    };
-    document.getElementById('lockedSecretCard').addEventListener('click', toggleLockedReveal);
-    document.getElementById('lockedSecretCard').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleLockedReveal();
-      }
-    });
-
-    document.getElementById('exitLockedBtn').addEventListener('click', () => {
-      state.lockedSeat = null;
-      state.groupRevealed = false;
-      syncHash();
-      render();
-    });
-
-    // Pass & Play controls
-    const togglePassReveal = () => {
-      if (state.passIndex > state.players) return;
-      state.passRevealed = !state.passRevealed;
-      render();
-    };
-    document.getElementById('passSecretCard').addEventListener('click', togglePassReveal);
-    document.getElementById('passSecretCard').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        togglePassReveal();
-      }
-    });
-
-    document.getElementById('passNextBtn').addEventListener('click', () => {
-      if (state.passIndex <= state.players) {
-        state.passIndex += 1;
-        state.passRevealed = false;
-        render();
-      }
-    });
-
-    document.getElementById('passRestartBtn').addEventListener('click', () => {
-      state.passIndex = 1;
-      state.passRevealed = false;
-      render();
-    });
-
-    // Discussion & Reveal
-    document.getElementById('rerollStarterBtn').addEventListener('click', () => {
-      state.starterOverride = Math.floor(Math.random() * state.players) + 1;
-      render();
-    });
-
-    document.getElementById('timerStartBtn').addEventListener('click', toggleTimer);
-    document.getElementById('timerResetBtn').addEventListener('click', () => {
-      resetTimer();
-      render();
-    });
-
-    document.getElementById('revealImposterBtn').addEventListener('click', () => {
-      state.imposterShown = !state.imposterShown;
-      render();
-    });
-
     document.getElementById('nextRoundBtn').addEventListener('click', () => {
-      state.round += 1;
-      resetRoundUI();
-      syncHash();
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast(`Round ${state.round} ready! Share the new link.`);
+      state.round += 1; resetRound();
     });
-
-    window.addEventListener('hashchange', () => {
-      parseHash();
-      state.groupRevealed = false;
+    document.getElementById('revealBtn').addEventListener('click', () => {
+      state.showResult = !state.showResult;
       render();
     });
+    document.getElementById('decPlayers').addEventListener('click', () => {
+      if (state.players > 3) { state.players -= 1; resetRound(); }
+    });
+    document.getElementById('incPlayers').addEventListener('click', () => {
+      if (state.players < 20) { state.players += 1; resetRound(); }
+    });
+    document.getElementById('categorySelect').addEventListener('change', (e) => {
+      state.cat = e.target.value; resetRound();
+    });
 
-    // Init
-    parseHash();
     render();
   </script>
 </body>
