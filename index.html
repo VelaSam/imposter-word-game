@@ -367,15 +367,7 @@
         <span class="pill hidden" id="cardPill">Tap to reveal</span>
       </div>
 
-      <div class="result-box hidden" id="resultBox">
-        <div class="who" id="resultWho">#4 was the Imposter!</div>
-        <div class="word-line">The word was <strong id="resultWord">Pizza</strong></div>
-      </div>
-
-      <div class="btn-row">
-        <button type="button" class="btn btn-accent" id="revealBtn">Reveal Imposter</button>
-        <button type="button" class="btn btn-primary" id="nextRoundBtn">Next Round →</button>
-      </div>
+      <button type="button" class="btn btn-primary" id="nextRoundBtn" style="width:100%;">Next Round →</button>
     </section>
 
     <div class="mini-controls">
@@ -580,24 +572,11 @@
         pill.classList.remove('hidden');
       }
 
-      // Result
-      const resultBox = document.getElementById('resultBox');
-      const revealBtn = document.getElementById('revealBtn');
-      if (state.showResult) {
-        resultBox.classList.remove('hidden');
-        document.getElementById('resultWho').textContent = `#${data.imposter} was the Imposter!`;
-        document.getElementById('resultWord').textContent = `${data.word} (${data.label})`;
-        revealBtn.textContent = 'Hide Result';
-      } else {
-        resultBox.classList.add('hidden');
-        revealBtn.textContent = 'Reveal Imposter';
-      }
     }
 
     function resetRound() {
       state.selected = null;
       state.revealed = false;
-      state.showResult = false;
       render();
     }
 
@@ -622,10 +601,6 @@
     });
     document.getElementById('nextRoundBtn').addEventListener('click', () => {
       state.round += 1; resetRound();
-    });
-    document.getElementById('revealBtn').addEventListener('click', () => {
-      state.showResult = !state.showResult;
-      render();
     });
     document.getElementById('decPlayers').addEventListener('click', () => {
       if (state.players > 3) { state.players -= 1; resetRound(); }
