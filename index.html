@@ -124,7 +124,7 @@
   <script>
     const WORDS = ['Airport','Penguin','Sushi','Umbrella','Guitar','Hospital','Tacos','Astronaut','Beach','Camera','Volcano','Submarine','Popcorn','Giraffe','Castle','Headphones','Bowling','Pirate','Pancakes','Telescope'];
     let h = 2166136261;
-    const seed = 'IMPOSTER-DEC31-2026';
+    const seed = 'IMPOSTER-ROUND2-2027';
     for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 16777619) >>> 0; }
     const SECRET_WORD = WORDS[h % WORDS.length];
     const IMPOSTER_NUMBER = ((h >>> 8) % 10) + 1;
